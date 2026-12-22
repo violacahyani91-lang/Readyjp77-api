@@ -511,3 +511,24 @@ header{background:linear-gradient(180deg,rgba(10,11,15,.94),rgba(10,11,15,.76))!
 .cta .in:active,.cta .up:active,.hbtn:active,.prov-arrow:active,.page-head button:active,.btn-row button:active,.submit:active,.chat-input button:active,.lc-go:active,#btnRtp:active{filter:brightness(.94)!important}
 .cta button:focus-visible,.hbtn:focus-visible,.prov-arrow:focus-visible,.page-head button:focus-visible,.btn-row button:focus-visible,.submit:focus-visible,.chat-input button:focus-visible,.lc-go:focus-visible,#btnRtp:focus-visible{outline:2px solid #f4dfaa!important;outline-offset:3px!important}
 button:disabled{filter:saturate(.55)!important;cursor:wait!important}
+.brand .logoGif,.brand #logoFb img{filter:drop-shadow(0 0 7px rgba(205,246,255,.72)) drop-shadow(0 0 18px rgba(111,208,235,.42))}
+.cta .in,.cta .up{
+  background:linear-gradient(110deg,#ffffff 0%,#dffaff 22%,#b9c9d2 43%,#f8fdff 56%,#bceef8 76%,#eef3f6 100%)!important;
+  background-size:240% 100%!important;
+  color:#0a1a26!important;
+  border:1px solid rgba(226,250,255,.96)!important;
+  box-shadow:0 0 16px rgba(110,225,255,.55),0 0 30px rgba(220,240,255,.3),inset 0 1px 0 #fff!important;
+  animation:rjpSilverShimmer 4.2s ease-in-out infinite!important;
+}
+.cta .in .lbl,.cta .up .lbl{color:#0a1a26!important;text-shadow:0 1px 0 rgba(255,255,255,.7)!important}
+.cta .orb{
+  background:radial-gradient(circle at 34% 26%,#fff 0%,#e8fbff 34%,#b9d1da 66%,#8de6f8 100%)!important;
+  border-color:rgba(224,250,255,.98)!important;
+  opacity:1!important;
+  filter:none!important;
+  box-shadow:0 0 12px rgba(114,226,255,.78),0 0 24px rgba(210,244,255,.5),inset 0 -3px 5px rgba(91,141,157,.24)!important;
+}
+.cta .in:hover,.cta .up:hover{filter:brightness(1.08)!important;box-shadow:0 0 20px rgba(110,225,255,.76),0 0 36px rgba(220,240,255,.48),inset 0 1px 0 #fff!important}
+.cta .in:active,.cta .up:active{filter:brightness(.96)!important}
+@keyframes rjpSilverShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){.cta .in,.cta .up{animation:none!important;background-position:50% 50%!important}}
