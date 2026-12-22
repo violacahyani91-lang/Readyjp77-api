@@ -65,6 +65,7 @@ window.openRtp=function(){location.href='/admin/rtp';return;openPage("RTP HOT",'
 
 var $=function(i){return document.getElementById(i)};
 var state={providers:[],games:[],active:""};
+window.state=state;
 function setStatus(m,e){var el=$("status");el.textContent=m||"";el.className=e?"err":""}
 function randomUser(){return "player"+Math.floor(1000+Math.random()*9000)}
 async function api(p,o){var r=await fetch(p,o);var d=null;try{d=await r.json()}catch(e){}
@@ -149,6 +150,151 @@ $("btnProfil").onclick=function(){window.__openProfile&&window.__openProfile()};
 };
 window.__user=localStorage.getItem("rjp_user")||randomUser();
 $("search").oninput=renderGames;
+(function(){
+  var search=$('search'),legacyCategories=$('cats');
+  if(!search)return;
+  if(legacyCategories)legacyCategories.remove();
+  var jackpot=document.createElement('section');
+  jackpot.className='jackpot-panel';
+  jackpot.setAttribute('aria-label','Jackpot progresif');
+  jackpot.innerHTML='<div class="jackpot-head"><div><span class="jackpot-kicker">READYJP77 JACKPOT CLUB</span><h2>JACKPOT PROGRESIF</h2></div><span class="jackpot-badge"><i></i> PREVIEW</span></div><div class="jackpot-total"><span>GRAND JACKPOT</span><strong>Rp 128.450.700</strong><small>Nominal contoh — bukan data live</small></div><div class="jackpot-levels"><div><span>MAJOR</span><b>Rp 28.750.000</b></div><div><span>MINOR</span><b>Rp 4.250.000</b></div></div>';
+  var actions=document.createElement('nav');
+  actions.id='featureActions';
+  actions.className='feature-actions';
+  actions.setAttribute('aria-label','Menu permainan dan informasi');
+  var menus=[
+    {key:'hot',title:'HOT GAME',hint:'Pilihan permainan populer',icon:'M12 2.5c1.8 3.2-.5 4.8 1.2 6.4 1.2 1.1 2.7.3 2.9-1.6 3.1 3.1 4.4 6 3.5 9.1a7.8 7.8 0 0 1-15.2-2.2c-.2-3.1 1.6-5.8 4.4-8.1-.1 2.6.7 3.5 1.8 3.6C13 9.8 10.1 6.2 12 2.5Z'},
+    {key:'slot',title:'SLOT',hint:'Jelajahi provider slot',icon:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm4 0v16m6-16v16M6.5 12h.01M12 12h.01M17.5 12h.01'},
+    {key:'sports',title:'SPORTSBOOK',hint:'Info sportsbook',icon:'M4 5h16v12H4zM8 21h8m-4-4v4m-4-9 3 3 6-7'},
+    {key:'casino',title:'CASINO',hint:'Jelajahi permainan casino',icon:'M5 4h10a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Zm12 3h2a2 2 0 0 1 2 2v11h-4M9 8h4m-4 4h4m-4 4h2'},
+    {key:'withdraw',title:'BUKTI WITHDRAW',hint:'Informasi bukti transaksi',icon:'M5 3h14v18l-3-2-4 2-4-2-3 2V3Zm4 5h6m-6 4h6m-6 4h3'}
+  ];
+  menus.forEach(function(item){
+    var button=document.createElement('button');
+    button.type='button';
+    button.className='feature-action';
+    button.setAttribute('aria-label','Buka halaman '+item.title);
+    var icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    icon.setAttribute('viewBox','0 0 24 24');
+    icon.setAttribute('aria-hidden','true');
+    var path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',item.icon);
+    icon.appendChild(path);
+    var text=document.createElement('span');
+    text.className='feature-action-copy';
+    var title=document.createElement('strong');title.textContent=item.title;
+    var hint=document.createElement('small');hint.textContent=item.hint;
+    text.appendChild(title);text.appendChild(hint);
+    var arrow=document.createElement('span');arrow.className='feature-action-arrow';arrow.textContent='›';
+    button.appendChild(icon);button.appendChild(text);button.appendChild(arrow);
+    button.onclick=function(){openFeaturePage(item.key)};
+    actions.appendChild(button);
+  });
+  search.closest('.search').insertAdjacentElement('afterend',jackpot);
+  jackpot.insertAdjacentElement('afterend',actions);
+
+  function hero(icon,title,copy,badge){
+    var box=document.createElement('section');box.className='feature-page-hero';
+    var mark=document.createElement('div');mark.className='feature-page-mark';
+    var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+    var path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',icon);svg.appendChild(path);mark.appendChild(svg);
+    var copyBox=document.createElement('div');copyBox.className='feature-page-copy';
+    var eyebrow=document.createElement('div');eyebrow.className='feature-page-eyebrow';eyebrow.textContent='READYJP77 • '+badge;
+    var heading=document.createElement('h3');heading.textContent=title;
+    var description=document.createElement('p');description.textContent=copy;
+    copyBox.appendChild(eyebrow);copyBox.appendChild(heading);copyBox.appendChild(description);
+    box.appendChild(mark);box.appendChild(copyBox);return box;
+  }
+  function sectionTitle(label,copy){
+    var box=document.createElement('div');box.className='feature-section-title';
+    var title=document.createElement('h3');title.textContent=label;box.appendChild(title);
+    if(copy){var note=document.createElement('p');note.textContent=copy;box.appendChild(note)}
+    return box;
+  }
+  function showFeaturePage(title,content){
+    openPage(title,'');
+    $('pageBody').appendChild(content);
+  }
+  function infoCard(label,title,copy,icon){
+    var card=document.createElement('article');card.className='feature-info-card';
+    var symbol=document.createElement('span');symbol.className='feature-info-symbol';symbol.textContent=icon;
+    var small=document.createElement('small');small.textContent=label;
+    var heading=document.createElement('strong');heading.textContent=title;
+    var text=document.createElement('p');text.textContent=copy;
+    card.appendChild(symbol);card.appendChild(small);card.appendChild(heading);card.appendChild(text);return card;
+  }
+  function showGames(body,items,emptyText){
+    if(!items.length){var empty=document.createElement('div');empty.className='feature-empty';empty.textContent=emptyText;body.appendChild(empty);return}
+    var grid=document.createElement('div');grid.className='feature-game-list';
+    items.forEach(function(game){
+      var card=document.createElement('button');card.type='button';card.className='feature-game';
+      var cover=document.createElement('span');cover.className='feature-game-cover';cover.textContent=initials(game.name||game.code);
+      var name=document.createElement('strong');name.textContent=game.name||game.code;
+      var provider=document.createElement('small');provider.textContent=game.provider_code||state.active||'GAME';
+      card.appendChild(cover);card.appendChild(name);card.appendChild(provider);
+      card.onclick=function(){launch(game)};
+      grid.appendChild(card);
+    });
+    body.appendChild(grid);
+  }
+  function providerButton(provider,title){
+    var button=document.createElement('button');button.type='button';button.className='feature-provider';
+    var name=document.createElement('strong');name.textContent=provider.name||provider.code;
+    var code=document.createElement('small');code.textContent='BUKA PROVIDER';
+    button.appendChild(name);button.appendChild(code);
+    button.onclick=function(){window.openProviderGames(provider.code,provider.name||provider.code,title,title)};
+    return button;
+  }
+  function openFeaturePage(key){
+    var body=document.createElement('div');body.className='feature-page';
+    if(key==='hot'){
+      body.appendChild(hero(menus[0].icon,'HOT GAME','Kumpulan permainan pilihan. Tekan game untuk membuka halaman permainan.','PILIHAN HARI INI'));
+      body.appendChild(sectionTitle('GAME PILIHAN','Katalog mengikuti game yang tersedia di preview.'));
+      showGames(body,state.games.slice(0,8),'Game sedang dimuat. Pilihan game akan muncul setelah katalog tersedia.');
+      var note=document.createElement('p');note.className='feature-disclaimer';note.textContent='Ketersediaan game dan fitur peluncuran bergantung pada koneksi provider.';body.appendChild(note);
+      showFeaturePage('HOT GAME',body);
+      return;
+    }
+    if(key==='slot'){
+      body.appendChild(hero(menus[1].icon,'SLOT','Jelajahi daftar provider slot yang tersedia, lalu buka katalog game masing-masing.','KATALOG SLOT'));
+      body.appendChild(sectionTitle('PROVIDER TERSEDIA','Pilih provider untuk melihat game di katalog.'));
+      var slotProviders=state.providers.filter(function(p){return /slot|pg|jili|pragmatic|game/i.test((p.name||'')+' '+(p.code||''))});
+      if(!slotProviders.length)slotProviders=state.providers;
+      if(slotProviders.length){var list=document.createElement('div');list.className='feature-provider-list';slotProviders.forEach(function(p){list.appendChild(providerButton(p,'SLOT'))});body.appendChild(list)}
+      else{var blank=document.createElement('div');blank.className='feature-empty';blank.textContent='Provider slot belum tersedia di preview.';body.appendChild(blank)}
+      body.appendChild(infoCard('KATALOG','GAME SLOT','Daftar game ditampilkan berdasarkan provider yang aktif.','01'));
+      showFeaturePage('SLOT',body);return;
+    }
+    if(key==='sports'){
+      body.appendChild(hero(menus[2].icon,'SPORTSBOOK','Halaman informasi Sportsbook READYJP77. Jadwal dan data pertandingan belum terhubung di preview.','SPORTS'));
+      body.appendChild(sectionTitle('INFORMASI SPORTSBOOK','Semua data pertandingan dan odds akan muncul setelah koneksi layanan tersedia.'));
+      var cards=document.createElement('div');cards.className='feature-info-grid';
+      cards.appendChild(infoCard('PASAR','PILIHAN PERTANDINGAN','Jelajahi kategori pertandingan saat layanan sportsbook aktif.','01'));
+      cards.appendChild(infoCard('JADWAL','PERTANDINGAN LIVE','Informasi jadwal live belum tersedia pada preview ini.','02'));
+      cards.appendChild(infoCard('STATUS','MODE PREVIEW','Belum terhubung ke data pertandingan atau transaksi live.','03'));
+      body.appendChild(cards);
+      var disclaimer=document.createElement('p');disclaimer.className='feature-disclaimer';disclaimer.textContent='Tampilan informasi saja — tidak ada odds atau pertandingan live pada preview.';body.appendChild(disclaimer);
+      showFeaturePage('SPORTSBOOK',body);return;
+    }
+    if(key==='casino'){
+      body.appendChild(hero(menus[3].icon,'CASINO','Lihat provider permainan casino yang tersedia dan buka daftar game dari setiap provider.','KATALOG CASINO'));
+      body.appendChild(sectionTitle('PROVIDER PERMAINAN','Pilih provider untuk melanjutkan ke katalog.'));
+      var casinoProviders=state.providers.filter(function(p){return /casino|live/i.test((p.name||'')+' '+(p.code||''))});
+      if(casinoProviders.length){var casinoList=document.createElement('div');casinoList.className='feature-provider-list';casinoProviders.forEach(function(p){casinoList.appendChild(providerButton(p,'CASINO'))});body.appendChild(casinoList)}
+      else{var casinoEmpty=document.createElement('div');casinoEmpty.className='feature-empty';casinoEmpty.textContent='Provider casino belum tersedia di preview.';body.appendChild(casinoEmpty)}
+      body.appendChild(infoCard('KATALOG','GAME CASINO','Daftar provider mengikuti layanan yang aktif di preview.','LIVE'));
+      showFeaturePage('CASINO',body);return;
+    }
+    body.appendChild(hero(menus[4].icon,'BUKTI WITHDRAW','Halaman informasi status penarikan dana. Riwayat dan bukti transaksi belum terhubung ke preview.','TRANSAKSI'));
+    body.appendChild(sectionTitle('BUKTI TRANSAKSI','Preview ini tidak menampilkan atau membuat bukti transaksi palsu.'));
+    body.appendChild(infoCard('STATUS','BELUM TERSEDIA','Belum ada data withdraw live yang terhubung untuk ditampilkan.','—'));
+    var safe=document.createElement('p');safe.className='feature-disclaimer';safe.textContent='Untuk bukti transaksi yang valid, silakan cek riwayat akun pada layanan resmi.';body.appendChild(safe);
+    var chat=document.createElement('button');chat.type='button';chat.className='feature-help-button';chat.textContent='HUBUNGI LIVE CHAT';
+    chat.onclick=function(){closePage();var chatButton=$('btnChat');if(chatButton)chatButton.click()};
+    body.appendChild(chat);showFeaturePage('BUKTI WITHDRAW',body);
+  }
+})();
 $("btnMasuk").onclick=function(){var u=prompt("Masukkan kode pemain:",window.__user);
   if(u===null)return;u=u.trim();
   if(!/^[A-Za-z0-9_.-]{1,40}$/.test(u)){setStatus("Kode tidak valid.",true);return}
