@@ -389,7 +389,7 @@ health();loadProviders();
 
 (function(){
   function el(tag,cls,txt){var x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x}
-  var CATS=[['slot','SLOT'],['live','CASINO'],['LT','TOGEL'],['SB','SPORTS'],['FH','FISH HUNTER']];
+  var CATS=[['slot','SLOT','slot'],['live','CASINO','casino'],['LT','TOGEL','togel'],['SB','SPORTS','sports'],['FH','FISH HUNTER','fishing']];
   function catOpen(code,title){
     var all=(window.state&&window.state.providers)||[];
     var want=String(code||'').toLowerCase();
@@ -412,22 +412,57 @@ health();loadProviders();
   }
   function openProviderGames(code,name,catCode,catTitle){var label=String(name||code).toUpperCase();openPage(label,'');window.__rjpBack=function(){if(window.__catOpen)window.__catOpen(catCode,catTitle)};var body=$('pageBody');var st=el('div','status','Memuat game...');body.appendChild(st);var wrap=el('div','pgsearch');wrap.style.cssText='display:flex;gap:8px;align-items:center;margin:8px 2px 10px';var inp=document.createElement('input');inp.type='search';inp.placeholder='Cari game di '+label+'...';inp.autocomplete='off';inp.style.cssText='flex:1;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font-size:13px;outline:none';wrap.appendChild(inp);body.appendChild(wrap);var grid=el('div','prov');grid.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 2px';body.appendChild(grid);var allGames=[];function paint(q){var s=String(q||'').toLowerCase().trim();grid.innerHTML='';var n=0;allGames.forEach(function(g){var nm=String(g.name||g.code||'');if(s&&nm.toLowerCase().indexOf(s)<0&&String(g.code||'').toLowerCase().indexOf(s)<0)return;n++;var card=el('div','card');var th=el('div','thumb');var img=g.banner||g.image||g.img||g.icon||g.cover;if(img){var im=document.createElement('img');im.src=img;im.alt=nm;im.loading='lazy';im.onerror=function(){if(this.parentNode)this.parentNode.removeChild(this)};th.appendChild(im)}else{th.appendChild(el('div','ini',typeof initials==='function'?initials(nm):nm.slice(0,2)))}var meta=el('div','meta');meta.appendChild(el('div','n',nm));card.appendChild(th);card.appendChild(meta);card.onclick=function(){launch({code:g.code,name:g.name,banner:g.banner,provider_code:code})};grid.appendChild(card)});if(!n){st.textContent=s?('Tidak ada game yang cocok dengan '+s+'.'):'Belum ada game untuk provider ini.'}else{st.textContent=n+(s?(' dari '+allGames.length):'')+' game tersedia'}}inp.oninput=function(){paint(this.value)};api('/api/nexus/games?provider_code='+encodeURIComponent(code)).then(function(d){allGames=(d&&d.games)||[];if(!allGames.length){st.textContent='Belum ada game untuk provider ini.';return}paint('')}).catch(function(e){st.textContent='Gagal memuat game: '+((e&&e.message)||e)})}window.openProviderGames=openProviderGames;function paintCats(){
     var box=$('cats');if(!box)return;
+    var existing=box.querySelectorAll('.cat-card');
+    if(existing.length){
+      CATS.forEach(function(c){
+        var b=box.querySelector('.cat-card[data-code="'+c[0]+'"]');
+        if(!b)return;
+        b.classList.add('category-card');
+        var icon=b.querySelector('.cat-icon-box');
+        if(!icon)return;
+        icon.innerHTML='';
+        var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+        svg.setAttribute('viewBox','0 0 64 48');
+        svg.setAttribute('aria-hidden','true');
+        svg.setAttribute('focusable','false');
+        var use=document.createElementNS('http://www.w3.org/2000/svg','use');
+        use.setAttribute('href','./category-icons.svg#'+c[2]);
+        svg.appendChild(use);
+        icon.appendChild(svg);
+      });
+      return;
+    }
     if(box.getAttribute('data-cats')==='1')return;
     box.setAttribute('data-cats','1');
     box.innerHTML='';
     CATS.forEach(function(c){
-      var b=el('div','pcard');
-      b.appendChild(el('div','ic',c[1].slice(0,2)));
+      var b=el('div','pcard category-card');
+      b.setAttribute('data-code',c[0]);
+      b.setAttribute('data-title',c[1]);
+      b.setAttribute('role','button');
+      b.setAttribute('tabindex','0');
+      b.setAttribute('aria-label','Buka kategori '+c[1]);
+      var icon=el('div','ic');
+      var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox','0 0 64 48');
+      svg.setAttribute('aria-hidden','true');
+      svg.setAttribute('focusable','false');
+      var use=document.createElementNS('http://www.w3.org/2000/svg','use');
+      use.setAttribute('href','./category-icons.svg#'+c[2]);
+      svg.appendChild(use);
+      icon.appendChild(svg);
+      b.appendChild(icon);
       b.appendChild(el('div','nm',c[1]));
       b.appendChild(el('div','st','BUKA'));
       b.onclick=function(){catOpen(c[0],c[1])};
+      b.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();this.click()}};
       box.appendChild(b);
     });
   }
   paintCats();
   window.__catOpen=catOpen;
-  window.__catSel=function(el){var p=document.querySelectorAll('#cats .cat-card');for(var i=0;i<p.length;i++)p[i].classList.remove('active');if(el)el.classList.add('active');catOpen(el.getAttribute('data-code'),el.getAttribute('data-title'))};
-  var categoryButtons=document.querySelectorAll('.cat-card');
+  window.__catSel=function(el){var p=document.querySelectorAll('#cats .category-card');for(var i=0;i<p.length;i++)p[i].classList.remove('active');if(el)el.classList.add('active');catOpen(el.getAttribute('data-code'),el.getAttribute('data-title'))};
+  var categoryButtons=document.querySelectorAll('#cats .category-card');
   for(var ci=0;ci<categoryButtons.length;ci++){
     var category=categoryButtons[ci];
     category.setAttribute('role','button');
