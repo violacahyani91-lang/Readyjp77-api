@@ -532,3 +532,11 @@ button:disabled{filter:saturate(.55)!important;cursor:wait!important}
 .cta .in:active,.cta .up:active{filter:brightness(.96)!important}
 @keyframes rjpSilverShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @media(prefers-reduced-motion:reduce){.cta .in,.cta .up{animation:none!important;background-position:50% 50%!important}}
+body::before{
+  background:
+    radial-gradient(ellipse at 18% 16%,rgba(43,111,139,.32),transparent 44%),
+    radial-gradient(ellipse at 84% 20%,rgba(164,207,221,.13),transparent 38%),
+    radial-gradient(ellipse at 52% 82%,rgba(14,56,78,.28),transparent 54%),
+    linear-gradient(145deg,#091722 0%,#050b12 48%,#02060b 100%)!important;
+}
+body::after{background:linear-gradient(180deg,rgba(2,7,12,.04),rgba(2,7,12,.34))!important}
