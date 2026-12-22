@@ -616,6 +616,83 @@ html body::after{
 
 `;
 APP_CSS += "\n/* ==== RJP perf + layout patch ==== */\n.prov{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}\n.pcard{contain:layout}\n.pcard .ic{overflow:hidden}\n.pcard .ic img{width:100%;height:100%;object-fit:contain;display:block}\n.cta{padding:0 12px 18px;background:transparent}\n.cta button{height:48px;min-width:0;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.6px;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center}\n.hbtn{width:auto;min-width:64px;height:52px;padding:0 10px;font-size:9px;line-height:1.15;white-space:nowrap}\n.hbtn.hmini{width:auto;min-width:52px;height:44px;padding:0 8px}\n.hbtn span{white-space:nowrap}\nheader{background:linear-gradient(180deg,rgba(3,7,12,.98),rgba(3,7,12,.93))}\n.nav{background:rgba(3,7,12,.97)!important}\n@media (max-width:768px){\n  .cta button{height:46px;font-size:14px;letter-spacing:.4px}\n  .hbtn{min-width:56px;height:46px}\n  .hbtn.hmini{min-width:46px;height:40px}\n  .pcard{min-width:88px;padding:12px 8px}\n}\n@media (max-width:768px),(prefers-reduced-motion:reduce){\n  *,*::before,*::after{animation:none!important;transition:none!important}\n  .pcard,.card,.shell,.cta button,.hbtn,.nav{box-shadow:none!important}\n  #tgTrack,.tgtrack{animation:tgRun 46s linear infinite!important}\n}\n";
+APP_CSS += `
+/* READYJP77 midnight champagne visual refresh */
+:root{--gold:#e6c982!important;--gold2:#a8833d!important;--blue:#d6bd82!important;--cyan:#f5e8c5!important;--muted:#b8b2a1!important;--line:rgba(218,190,126,.22)!important}
+html{background:#08090d!important}
+html body{background:transparent!important}
+html body::before{
+  background-color:#08090d!important;
+  background-image:radial-gradient(ellipse at 12% 8%,rgba(139,103,43,.23),transparent 36%),radial-gradient(ellipse at 88% 28%,rgba(87,66,34,.19),transparent 34%),radial-gradient(ellipse at 48% 100%,rgba(73,57,34,.16),transparent 42%),linear-gradient(145deg,#090b10 0%,#111116 48%,#08090d 100%)!important;
+}
+html body::after{background:linear-gradient(180deg,rgba(5,6,9,.2),rgba(5,6,9,.52))!important}
+header{background:linear-gradient(180deg,rgba(10,11,15,.94),rgba(10,11,15,.76))!important}
+.shell{background:linear-gradient(150deg,rgba(28,25,20,.88),rgba(10,11,15,.94))!important;border-color:rgba(230,201,130,.3)!important;box-shadow:0 26px 70px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,244,215,.08)!important}
+.shell::before{background:linear-gradient(115deg,#fff1c8,#c9a85d 24%,#80622e 48%,#f4dfaa 70%,#a8833d 88%,#fff1c8)!important}
+.hero-art{border-color:rgba(230,201,130,.28)!important;box-shadow:0 0 24px rgba(174,132,58,.12)!important}
+.cta .in{background:linear-gradient(180deg,#f3e4bb,#d4b568 58%,#a8833d)!important;color:#17130b!important;box-shadow:0 8px 24px rgba(176,137,61,.24),inset 0 1px 0 rgba(255,255,255,.62)!important}
+.cta .up{background:linear-gradient(155deg,#25221b,#111217 76%)!important;color:#f1dfb1!important;border-color:rgba(230,201,130,.64)!important;box-shadow:0 8px 24px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.08)!important}
+.cta .orb{background:radial-gradient(circle at 34% 28%,#fff8e4,#e8ce8e 70%,#a8833d)!important;border-color:rgba(255,241,200,.82)!important;box-shadow:0 0 14px rgba(230,201,130,.38),inset 0 -3px 5px rgba(93,68,24,.24)!important}
+.ticker{color:#d8d0bc!important;border-color:rgba(230,201,130,.22)!important}
+.ticker b,.ticker .musik{color:#f0d99e!important}
+.ticker .musik{background:linear-gradient(150deg,#201c14,#111217)!important;border-color:rgba(230,201,130,.34)!important}
+.divider{background:linear-gradient(90deg,transparent,rgba(230,201,130,.62),rgba(168,131,61,.75),rgba(230,201,130,.62),transparent)!important}
+.inside h2,.editor h3{color:#f5eedf!important}
+.inside p,.editor p{color:#c1b9a7!important}
+.pcard,.cat-card{background:linear-gradient(155deg,rgba(35,31,24,.94),rgba(14,15,19,.98))!important;border-color:rgba(230,201,130,.28)!important;box-shadow:inset 0 1px 0 rgba(255,245,219,.045)!important}
+.pcard::before{background:linear-gradient(115deg,#fff1c8,#c9a85d 24%,#80622e 48%,#f4dfaa 70%,#a8833d 88%,#fff1c8)!important}
+.pcard.on,.cat-card.active{background:linear-gradient(155deg,#3a3020,#17150f)!important;border-color:rgba(244,220,163,.9)!important;box-shadow:0 0 18px rgba(197,157,76,.22),inset 0 1px 0 rgba(255,245,219,.1)!important}
+.pcard .nm,.pcard .st,.cat-card,.cat-card .cat-sub,.cat-card .cat-title{color:#e6d6ad!important}
+.pcard .nm{background:linear-gradient(180deg,#fff1c8,#d9bd79 72%,#b28b43)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.pcard .st{color:#c4aa6d!important}
+.pcard.on .st,.cat-card.active .cat-sub{color:#f4dfaa!important}
+.pcard .ic{color:#e6c982!important;border-color:rgba(230,201,130,.32)!important}
+.pcard .ic svg{stroke:#e6c982!important}
+.search,.prov-search{background:rgba(15,16,19,.88)!important;border-color:rgba(230,201,130,.32)!important;box-shadow:inset 0 1px 0 rgba(255,245,219,.045)!important}
+.search:focus-within{border-color:rgba(244,220,163,.72)!important;box-shadow:0 0 0 3px rgba(197,157,76,.14)!important}
+.search svg{stroke:#c9b986!important}
+.search input,.prov-search input{color:#f5eedf!important}
+.search input::placeholder,.prov-search input::placeholder{color:#9e9683!important}
+.card,.tile{background:linear-gradient(155deg,rgba(34,31,26,.94),rgba(14,15,18,.98))!important;border-color:rgba(230,201,130,.2)!important;box-shadow:inset 0 1px 0 rgba(255,245,219,.035)!important}
+.card:hover{border-color:rgba(230,201,130,.52)!important;box-shadow:0 8px 26px rgba(0,0,0,.34)!important}
+.thumb{background:linear-gradient(135deg,#282216,#101116)!important}
+.thumb .ini{color:#c4a960!important}
+.meta .n{color:#f0eadc!important}
+.empty{border-color:rgba(230,201,130,.28)!important;color:#b8b2a1!important}
+.nav{background:rgba(9,10,13,.97)!important;border-top-color:rgba(230,201,130,.2)!important}
+.nav div{color:#928a78!important}
+.nav div svg{stroke:#928a78!important}
+.nav div.on,.nav div.on svg,.nav div.on::after{color:#e6c982!important;stroke:#e6c982!important}
+.nav div.on svg{filter:drop-shadow(0 0 7px rgba(230,201,130,.4))!important}
+.hbtn{background:linear-gradient(155deg,rgba(52,43,27,.92),rgba(18,18,19,.98))!important;border-color:rgba(230,201,130,.42)!important;color:#ead9ad!important;box-shadow:0 4px 14px rgba(0,0,0,.26)!important}
+.hbtn svg{stroke:#e6c982!important}
+.acct{background:linear-gradient(155deg,#282319,#121316)!important;border-color:rgba(230,201,130,.35)!important}
+.acct .row,.acct .row b{color:#e6d6ad!important}
+.acct .row svg{stroke:#d6bd82!important}
+.prov-arrow{background:linear-gradient(155deg,#342b1a,#151419)!important;border-color:rgba(230,201,130,.48)!important;color:#e6c982!important}
+.page{background:#0b0c10!important}
+.page-head{background:linear-gradient(155deg,#211d16,#111217)!important;border-bottom-color:rgba(230,201,130,.22)!important}
+.page-head h2,.page-head button{color:#f0dfb5!important}
+.page-head button{border-color:rgba(230,201,130,.35)!important}
+.field label,.sec{color:#d6bd82!important}
+.field .val,.inp,.chat-input input,.btn-row .s{background:linear-gradient(155deg,#1d1b17,#111217)!important;border-color:rgba(230,201,130,.24)!important;color:#f2ecdf!important}
+.inp::placeholder,.chat-input input::placeholder{color:#928b7c!important}
+.inp:focus{border-color:rgba(230,201,130,.68)!important;box-shadow:0 0 0 3px rgba(197,157,76,.14)!important}
+.submit,.btn-row .p,.chat-input button,.lc-go{background:linear-gradient(180deg,#f3e4bb,#d4b568 58%,#a8833d)!important;color:#17130b!important;border-color:rgba(255,241,200,.7)!important;box-shadow:0 6px 18px rgba(176,137,61,.22)!important}
+.status:not(.err){color:#c4b998!important}
+.msg.bot{background:linear-gradient(155deg,#282319,#151419)!important;border-color:rgba(230,201,130,.22)!important}
+.msg.me{background:linear-gradient(135deg,#d4b568,#a8833d)!important;color:#17130b!important}
+.lc-card{background:linear-gradient(150deg,rgba(42,34,22,.94),rgba(13,14,17,.98))!important;border-color:rgba(230,201,130,.34)!important;box-shadow:0 0 24px rgba(176,137,61,.12)!important}
+.lc-state,.lc-title{color:#f1dfb1!important}
+.lc-hours,.lc-note{color:#b8b2a1!important}
+#btnRtp{background:linear-gradient(160deg,#d4b568,#80622e)!important;border-color:rgba(255,241,200,.65)!important;box-shadow:0 0 18px rgba(197,157,76,.25)!important}
+.cta .in,.cta .up,.hbtn,.prov-arrow,.page-head button,.btn-row button,.submit,.chat-input button,.lc-go,#btnRtp{transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,color .22s ease,filter .22s ease!important}
+.cta .in:hover,.submit:hover,.btn-row .p:hover,.chat-input button:hover,.lc-go:hover{filter:brightness(1.08)!important;box-shadow:0 8px 26px rgba(197,157,76,.34),inset 0 1px 0 rgba(255,255,255,.55)!important}
+.cta .up:hover,.hbtn:hover,.prov-arrow:hover,.page-head button:hover,.btn-row .s:hover,#btnRtp:hover{border-color:rgba(255,241,200,.78)!important;box-shadow:0 6px 20px rgba(197,157,76,.2),inset 0 1px 0 rgba(255,245,219,.1)!important;filter:brightness(1.12)!important}
+.cta .in:active,.cta .up:active,.hbtn:active,.prov-arrow:active,.page-head button:active,.btn-row button:active,.submit:active,.chat-input button:active,.lc-go:active,#btnRtp:active{filter:brightness(.94)!important}
+.cta button:focus-visible,.hbtn:focus-visible,.prov-arrow:focus-visible,.page-head button:focus-visible,.btn-row button:focus-visible,.submit:focus-visible,.chat-input button:focus-visible,.lc-go:focus-visible,#btnRtp:focus-visible{outline:2px solid #f4dfaa!important;outline-offset:3px!important}
+button:disabled{filter:saturate(.55)!important;cursor:wait!important}
+`;
 var APP_JS = `(function(){var PAS=['SIDNEY','SINGAPURA','HONGKONG','TAIWAN','MACAU','CAMBODIA','JEPANG','CHINA','OREGON','CAROLINA','MONGOLIA','NUSANTARA'];var tr=document.getElementById('tgTrack');if(!tr)return;function mk(n){var d=document.createElement('div');d.className='tgcard';var a=document.createElement('div');a.className='tgpas';a.textContent=n;var b=document.createElement('div');b.className='tgper';b.textContent='LIVE';d.appendChild(a);d.appendChild(b);return d}for(var i=0;i<PAS.length;i++){tr.appendChild(mk(PAS[i]))}var kids=Array.prototype.slice.call(tr.children);for(var k=0;k<kids.length;k++){tr.appendChild(kids[k].cloneNode(true))}})();
 ;
 window.openRtp=function(){location.href='/admin/rtp';return;openPage("RTP HOT",'<div class="sec">RTP HOT</div>'+'<div class="field"><label>GATES OF OLYMPUS</label><div class="val">96.5%</div></div>'+'<div class="field"><label>SWEET BONANZA</label><div class="val">96.4%</div></div>'+'<div class="field"><label>MAHJONG WAYS</label><div class="val">96.9%</div></div>'+'<div class="field"><label>STARLIGHT PRINCESS</label><div class="val">96.1%</div></div>'+'<div class="field"><label>AZTEC GEMS</label><div class="val">96.7%</div></div>'+'<div class="status">Data contoh - belum terhubung ke provider.</div>'+'<div class="sec">SET RTP (ADMIN)</div>'+'<div class="field"><label>PROVIDER CODE</label><input id="rtpProv" placeholder="PRAGMATIC" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(120,190,225,.3);background:rgba(10,28,40,.9);color:#eaf6ff;font-size:13px"></div>'+'<div class="field"><label>USER CODE</label><input id="rtpUser" placeholder="test" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(120,190,225,.3);background:rgba(10,28,40,.9);color:#eaf6ff;font-size:13px"></div>'+'<div class="field"><label>RTP</label><input id="rtpVal" type="number" placeholder="92" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(120,190,225,.3);background:rgba(10,28,40,.9);color:#eaf6ff;font-size:13px"></div>'+'<div class="field"><label>ADMIN TOKEN</label><input id="rtpTok" type="password" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(120,190,225,.3);background:rgba(10,28,40,.9);color:#eaf6ff;font-size:13px"></div>'+'<button class="submit" id="rtpGo">SET RTP</button>'+'<div class="status" id="rtpSt"></div>');document.getElementById("rtpGo").onclick=function(){var st=document.getElementById("rtpSt");st.className="status";st.textContent="Mengirim...";fetch("/api/admin/rtp",{method:"POST",headers:{"content-type":"application/json","x-readyjp77-admin-token":document.getElementById("rtpTok").value},body:JSON.stringify({provider_code:document.getElementById("rtpProv").value.trim(),user_code:document.getElementById("rtpUser").value.trim(),rtp:Number(document.getElementById("rtpVal").value)})}).then(function(r){return r.json()}).then(function(d){st.textContent=d.ok?"BERHASIL - RTP "+d.result.changed_rtp:"GAGAL - "+(d.error||"tidak diketahui")}).catch(function(e){st.textContent="GAGAL - "+e.message})};};
