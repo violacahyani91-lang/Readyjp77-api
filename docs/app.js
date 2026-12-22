@@ -1,4 +1,64 @@
-(function(){var PAS=['SIDNEY','SINGAPURA','HONGKONG','TAIWAN','MACAU','CAMBODIA','JEPANG','CHINA','OREGON','CAROLINA','MONGOLIA','NUSANTARA'];var tr=document.getElementById('tgTrack');if(!tr)return;function mk(n){var d=document.createElement('div');d.className='tgcard';var a=document.createElement('div');a.className='tgpas';a.textContent=n;var b=document.createElement('div');b.className='tgper';b.textContent='LIVE';d.appendChild(a);d.appendChild(b);return d}for(var i=0;i<PAS.length;i++){tr.appendChild(mk(PAS[i]))}var kids=Array.prototype.slice.call(tr.children);for(var k=0;k<kids.length;k++){tr.appendChild(kids[k].cloneNode(true))}})();
+(function(){
+  var PAS=['SIDNEY','SINGAPURA','HONGKONG','TAIWAN','MACAU','CAMBODIA','JEPANG','CHINA','OREGON','CAROLINA','MONGOLIA','NUSANTARA'];
+  var MARKETS={
+    SIDNEY:{country:'AUSTRALIA',flag:'australia'},
+    SINGAPURA:{country:'SINGAPURA',flag:'singapore'},
+    HONGKONG:{country:'HONG KONG',flag:'hongkong'},
+    TAIWAN:{country:'TAIWAN',flag:'taiwan'},
+    MACAU:{country:'MACAU',flag:'macau'},
+    CAMBODIA:{country:'KAMBOJA',flag:'cambodia'},
+    JEPANG:{country:'JEPANG',flag:'japan'},
+    CHINA:{country:'TIONGKOK',flag:'china'},
+    OREGON:{country:'AMERIKA SERIKAT',flag:'usa'},
+    CAROLINA:{country:'AMERIKA SERIKAT',flag:'usa'},
+    MONGOLIA:{country:'MONGOLIA',flag:'mongolia'},
+    NUSANTARA:{country:'INDONESIA',flag:'indonesia'}
+  };
+  var tr=document.getElementById('tgTrack');if(!tr)return;
+  var svgNS='http://www.w3.org/2000/svg';
+  function flag(name){
+    var icon=document.createElementNS(svgNS,'svg');
+    icon.setAttribute('viewBox','0 0 60 40');
+    icon.setAttribute('class','tgflag');
+    icon.setAttribute('aria-hidden','true');
+    var use=document.createElementNS(svgNS,'use');
+    use.setAttribute('href','./pasaran-flags.svg#'+MARKETS[name].flag);
+    icon.appendChild(use);
+    return icon;
+  }
+  function openMarket(name){
+    var market=MARKETS[name];if(!market)return;
+    openPage('PASARAN '+name,'');
+    var body=document.getElementById('pageBody');
+    var card=document.createElement('section');card.className='market-info';
+    var emblem=document.createElement('div');emblem.className='market-emblem';emblem.appendChild(flag(name));
+    var heading=document.createElement('div');heading.className='market-country';heading.textContent=market.country;
+    var title=document.createElement('div');title.className='market-name';title.textContent='PASARAN '+name;
+    var note=document.createElement('p');note.className='market-note';note.textContent='Jadwal dan hasil pasaran belum terhubung di preview ini.';
+    card.appendChild(emblem);card.appendChild(heading);card.appendChild(title);card.appendChild(note);body.appendChild(card);
+  }
+  function mk(n){
+    var d=document.createElement('div');d.className='tgcard';d.dataset.market=n;
+    d.setAttribute('role','button');d.setAttribute('tabindex','0');
+    d.setAttribute('aria-label','Buka pasaran '+n);
+    var a=document.createElement('div');a.className='tgpas';a.appendChild(flag(n));
+    var label=document.createElement('span');label.textContent=n;a.appendChild(label);
+    var b=document.createElement('div');b.className='tgper';b.textContent='BUKA';
+    d.appendChild(a);d.appendChild(b);return d;
+  }
+  for(var i=0;i<PAS.length;i++)tr.appendChild(mk(PAS[i]));
+  var kids=Array.prototype.slice.call(tr.children);
+  for(var k=0;k<kids.length;k++)tr.appendChild(kids[k].cloneNode(true));
+  tr.addEventListener('click',function(ev){
+    var card=ev.target.closest('.tgcard');
+    if(card&&tr.contains(card))openMarket(card.dataset.market);
+  });
+  tr.addEventListener('keydown',function(ev){
+    if(ev.key!=='Enter'&&ev.key!==' ')return;
+    var card=ev.target.closest('.tgcard');
+    if(card&&tr.contains(card)){ev.preventDefault();openMarket(card.dataset.market)}
+  });
+})();
 ;
 window.openRtp=function(){location.href='/admin/rtp';return;openPage("RTP HOT",'<div class="sec">RTP HOT</div>'+'<div class="field"><label>GATES OF OLYMPUS</label><div class="val">96.5%</div></div>'+'<div class="field"><label>SWEET BONANZA</label><div class="val">96.4%</div></div>'+'<div class="field"><label>MAHJONG WAYS</label><div class="val">96.9%</div></div>'+'<div class="field"><label>STARLIGHT PRINCESS</label><div class="val">96.1%</div></div>'+'<div class="field"><label>AZTEC GEMS</label><div class="val">96.7%</div></div>'+'<div class="status">Data contoh - belum terhubung ke provider.</div>'+'<div class="sec">SET RTP (ADMIN)</div>'+'<div class="field"><label>PROVIDER CODE</label><input id="rtpProv" placeholder="PRAGMATIC" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(120,190,225,.3);background:rgba(10,28,40,.9);color:#eaf6ff;font-size:13px"></div>'+'<div class="field"><label>USER CODE</label><input id="rtpUser" placeholder="test" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(120,190,225,.3);background:rgba(10,28,40,.9);color:#eaf6ff;font-size:13px"></div>'+'<div class="field"><label>RTP</label><input id="rtpVal" type="number" placeholder="92" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(120,190,225,.3);background:rgba(10,28,40,.9);color:#eaf6ff;font-size:13px"></div>'+'<div class="field"><label>ADMIN TOKEN</label><input id="rtpTok" type="password" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(120,190,225,.3);background:rgba(10,28,40,.9);color:#eaf6ff;font-size:13px"></div>'+'<button class="submit" id="rtpGo">SET RTP</button>'+'<div class="status" id="rtpSt"></div>');document.getElementById("rtpGo").onclick=function(){var st=document.getElementById("rtpSt");st.className="status";st.textContent="Mengirim...";fetch("/api/admin/rtp",{method:"POST",headers:{"content-type":"application/json","x-readyjp77-admin-token":document.getElementById("rtpTok").value},body:JSON.stringify({provider_code:document.getElementById("rtpProv").value.trim(),user_code:document.getElementById("rtpUser").value.trim(),rtp:Number(document.getElementById("rtpVal").value)})}).then(function(r){return r.json()}).then(function(d){st.textContent=d.ok?"BERHASIL - RTP "+d.result.changed_rtp:"GAGAL - "+(d.error||"tidak diketahui")}).catch(function(e){st.textContent="GAGAL - "+e.message})};};
 ;
