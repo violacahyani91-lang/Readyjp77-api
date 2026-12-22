@@ -262,8 +262,8 @@ health();loadProviders();
       d.setAttribute('data-i',i);
       (function(idx,node){
         node.addEventListener('click',function(){
-          for(var k=0;k<items.length;k++)items[k].classList.remove('on');
-          node.classList.add('on');
+          for(var k=0;k<items.length;k++){items[k].classList.remove('on');items[k].removeAttribute('aria-current')}
+          node.classList.add('on');node.setAttribute('aria-current','page');
           if(idx===0){closePage();window.scrollTo(0,0);return}
           if(idx===4){openProfile();return}if(idx===3){var _c=document.getElementById('btnChat');if(_c){_c.click();return}}if(idx===1){rjpHistoryPage();return}if(idx===2){(function(){var B=[{k:'TOX5',t:'ALL GAME TANPA BATAS WD',c:'Semua game TOX5 bisa dimainkan tanpa batas maksimal withdraw.',a:'#0b0b10',b:'#8a6d00',g:'#F5C542'},{k:'BONUS',t:'AUTO LANGSUNG MASUK',c:'Bonus otomatis masuk ke saldo, tanpa perlu klaim manual.',a:'#04140a',b:'#166534',g:'#4ade80'},{k:'SLOT',t:'GACOR HARI INI',c:'Rekomendasi slot RTP tinggi yang sedang ramai dimainkan.',a:'#1a0510',b:'#831843',g:'#f472b6'},{k:'LIVE CASINO',t:'DEALER PROFESIONAL',c:'Live casino 24 jam dengan dealer profesional dan meja lengkap.',a:'#050d1f',b:'#1e3a8a',g:'#60a5fa'},{k:'TEMBAK IKAN',t:'AUTO JACKPOT',c:'Tembak ikan multi-room, jackpot besar menanti setiap saat.',a:'#03161a',b:'#0e7490',g:'#22d3ee'},{k:'SPORTSBOOK',t:'PASARAN LENGKAP',c:'Taruhan bola dan e-sports dengan odds terbaik setiap hari.',a:'#1a0a03',b:'#9a3412',g:'#fb923c'},{k:'DEPOSIT',t:'QRIS 24 JAM',c:'Deposit QRIS dan e-wallet instan, proses hanya hitungan detik.',a:'#0d0620',b:'#5b21b6',g:'#a78bfa'},{k:'NEW MEMBER',t:'BONUS 100%',c:'Bonus new member 100% di depan khusus untuk member baru.',a:'#1a0505',b:'#991b1b',g:'#f87171'}];var h='<div style="padding:2px 0 6px">';h+='<div style="text-align:center;margin:2px 0 16px"><div style="font-size:10px;letter-spacing:.18em;color:#F5C542;font-weight:800">TOX5 &middot; ALL GAME</div><div style="font-size:20px;font-weight:900;margin-top:6px;line-height:1.15">TANPA BATAS WD</div><div style="font-size:13px;font-weight:900;color:#F5C542;margin-top:3px">BONUS AUTO LANGSUNG MASUK</div></div>';for(var i=0;i<B.length;i++){var x=B[i];h+='<div style="margin-bottom:12px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,215,0,.18);background:linear-gradient(160deg,'+x.a+','+x.b+')">';h+='<div style="padding:16px 14px 14px;background:radial-gradient(130% 130% at 88% 0%,'+x.g+'55,transparent 62%)">';h+='<div style="font-size:10px;font-weight:900;letter-spacing:.16em;color:'+x.g+'">'+x.k+'</div>';h+='<div style="font-size:17px;font-weight:900;color:#fff;margin-top:6px;line-height:1.15">'+x.t+'</div>';h+='<div style="width:52px;height:3px;border-radius:2px;background:'+x.g+';margin-top:10px"></div></div>';h+='<div style="padding:10px 14px 14px;background:rgba(0,0,0,.38)"><div style="font-size:11.5px;line-height:1.5;color:#c9ccd4">'+x.c+'</div></div>';h+='</div>';}h+='</div>';openPage('PROMOSI',h);})();return}
           catPage(idx);
@@ -275,6 +275,14 @@ health();loadProviders();
     var nv=document.querySelector('.nav');if(!nv)return;
     var its=nv.children;
     for(var q=0;q<its.length;q++){
+      its[q].setAttribute('role','button');
+      its[q].setAttribute('tabindex','0');
+      its[q].setAttribute('aria-label',LBL[q]||'Menu '+(q+1));
+      if(q===0&&its[q].classList.contains('on'))its[q].setAttribute('aria-current','page');
+      if(its[q].getAttribute('data-keyboard-ready')!=='1'){
+        its[q].setAttribute('data-keyboard-ready','1');
+        its[q].addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();this.click()}});
+      }
       var sp=its[q].querySelectorAll('span');
       for(var z=1;z<sp.length;z++)sp[z].parentNode.removeChild(sp[z]);
       if(sp[0]){sp[0].classList.add('nlbl');if(LBL[q]&&sp[0].textContent!==LBL[q])sp[0].textContent=LBL[q]}
@@ -359,6 +367,14 @@ health();loadProviders();
   paintCats();
   window.__catOpen=catOpen;
   window.__catSel=function(el){var p=document.querySelectorAll('#cats .cat-card');for(var i=0;i<p.length;i++)p[i].classList.remove('active');if(el)el.classList.add('active');catOpen(el.getAttribute('data-code'),el.getAttribute('data-title'))};
+  var categoryButtons=document.querySelectorAll('.cat-card');
+  for(var ci=0;ci<categoryButtons.length;ci++){
+    var category=categoryButtons[ci];
+    category.setAttribute('role','button');
+    category.setAttribute('tabindex','0');
+    category.setAttribute('aria-label','Buka kategori '+(category.getAttribute('data-title')||'game'));
+    category.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();this.click()}});
+  }
   var dir=1;
   setInterval(function(){
     var b=$('cats');if(!b)return;
