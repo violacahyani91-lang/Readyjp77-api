@@ -1,0 +1,14 @@
+{
+  "name": "readyjp77-api",
+  "main": "index.js",
+  "compatibility_date": "2025-01-01",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "readyjp77-virtual-wallet", "database_id": "ba2113c1-0603-4d0c-a2b4-24f6c968db87" }
+  ],
+  "vars": {
+    "IDRAGON_MERCHANT_ID": "TOKOREADY",
+    "NEXUS_AGENT_CODE": "readyjp_IDR",
+    "NEXUS_API_URL": "https://api.nexusggr.com",
+    "NEXUS_VIRTUAL_POINTS_ENABLED": "true"
+  }
+}
