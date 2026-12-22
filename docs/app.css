@@ -577,17 +577,60 @@ button:focus-visible,.nav div:focus-visible,.cat-card:focus-visible{outline:2px 
 @media(prefers-reduced-motion:reduce){.nav div,.nav div svg,.cta .orb{transition:none!important;animation:none!important}}
 .tgstrip{pointer-events:auto!important}
 .tgtrack:hover{animation-play-state:paused!important}
-.tgcard{display:flex;min-height:76px;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
+.tgcard{display:flex;min-height:0!important;height:auto!important;width:98px!important;padding:9px 6px!important;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
 .tgcard:hover,.tgcard:focus-visible{transform:translateY(-2px);box-shadow:0 0 20px rgba(110,225,255,.42),0 8px 20px -12px rgba(0,0,0,.95)!important}
 .tgcard:focus-visible{outline:2px solid #c9f5ff;outline-offset:2px}
-.tgpas{display:flex;flex-direction:column;align-items:center;gap:4px}
-.tgpas span{font-size:9px;line-height:1;letter-spacing:.55px}
-.tgflag{display:block;width:34px;height:23px;overflow:hidden;border:1px solid rgba(220,245,255,.6);border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.42),0 0 8px rgba(110,225,255,.18)}
+.tgpas{display:flex;flex-direction:row!important;align-items:center;justify-content:center;gap:4px!important;line-height:1}
+.tgpas span{font-size:8px;line-height:1;letter-spacing:.25px}
+.tgflag{display:block;width:17px!important;height:11px!important;flex:0 0 17px;overflow:hidden;border:1px solid rgba(220,245,255,.6);border-radius:3px;box-shadow:0 2px 8px rgba(0,0,0,.42),0 0 8px rgba(110,225,255,.18)}
 .tgflag use{width:100%;height:100%}
-.tgper{margin-top:5px}
+.tgper{margin-top:2px!important}
 .market-info{max-width:460px;margin:12px auto;padding:24px 18px;text-align:center;border:1px solid rgba(162,226,240,.3);border-radius:20px;background:radial-gradient(ellipse at 50% 0%,rgba(55,145,174,.22),transparent 58%),linear-gradient(155deg,#10232e,#080e14);box-shadow:0 18px 42px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08)}
 .market-emblem{display:grid;width:112px;height:76px;place-items:center;margin:0 auto 15px;border:1px solid rgba(208,246,255,.35);border-radius:13px;background:rgba(2,8,13,.5);box-shadow:0 0 24px rgba(110,225,255,.16)}
-.market-emblem .tgflag{width:76px;height:51px;border-radius:6px}
+.market-emblem .tgflag{width:76px!important;height:51px!important;flex-basis:76px;border-radius:6px}
 .market-country{font-size:10px;font-weight:800;letter-spacing:.2em;color:#9edcea}
 .market-name{margin-top:7px;font-size:21px;font-weight:900;letter-spacing:.06em;color:#f2fbff}
 .market-note{margin:14px 0 0;padding-top:13px;border-top:1px solid rgba(162,226,240,.18);font-size:12px;line-height:1.55;color:#a8bec8}
+@property --rjp-ring-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes rjpButtonRing{to{--rjp-ring-angle:360deg}}
+button{position:relative}
+button:not(:disabled)::after,.cta button:not(:disabled)::after{
+  content:""!important;display:block!important;position:absolute!important;inset:-1.5px!important;
+  border:0!important;border-radius:inherit!important;padding:1.5px!important;
+  background:conic-gradient(from var(--rjp-ring-angle,0deg),transparent 0deg 228deg,rgba(90,222,255,.28) 248deg,#f4fdff 268deg,#54dcff 286deg,transparent 318deg 360deg)!important;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  -webkit-mask-composite:xor!important;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  mask-composite:exclude!important;
+  pointer-events:none!important;opacity:.9!important;z-index:5!important;
+  animation:rjpButtonRing 3.4s linear infinite!important;
+}
+.page{background:radial-gradient(ellipse at 50% -10%,rgba(41,117,146,.22),transparent 50%),linear-gradient(155deg,#091722,#04080e)!important}
+.page-head{background:linear-gradient(155deg,rgba(15,35,47,.98),rgba(5,12,19,.98))!important;border-bottom-color:rgba(153,225,242,.24)!important}
+.page-head h2{color:#eefaff!important}
+.page-head button{color:#dffaff!important;border-color:rgba(153,225,242,.4)!important;background:linear-gradient(155deg,#122b38,#07121a)!important}
+.page-body{scrollbar-color:rgba(112,202,225,.42) transparent}
+.field label,.sec{color:#98deed!important}
+.field .val,.inp,.chat-input input,.btn-row .s{background:linear-gradient(155deg,#10232e,#071119)!important;border-color:rgba(153,225,242,.25)!important;color:#effaff!important}
+.inp:focus{border-color:rgba(110,225,255,.78)!important;box-shadow:0 0 0 3px rgba(76,195,255,.14)!important}
+.field .hint,.status:not(.err),.lc-hours,.lc-note{color:#a9c1cb!important}
+.lc-card,.msg.bot{background:linear-gradient(155deg,#10232e,#071119)!important;border-color:rgba(153,225,242,.25)!important}
+.msg.me{background:linear-gradient(135deg,#dffaff,#8fdced 56%,#54c9e8)!important;color:#071722!important}
+.card,.pcard{border-color:rgba(153,225,242,.22)!important}
+.pcard.on{border-color:rgba(169,239,250,.8)!important;box-shadow:0 0 18px rgba(91,207,234,.24)!important}
+@media(prefers-reduced-motion:reduce){button:not(:disabled)::after,.cta button:not(:disabled)::after,.tgcard::before,.tgcard,.tgcard:hover{animation:none!important;transition:none!important}}
+.nav div[role="button"],.cat-card[role="button"]{position:relative;isolation:isolate}
+.nav div[role="button"]::after,.cat-card[role="button"]::after{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;
+  background:conic-gradient(from var(--rjp-ring-angle,0deg),transparent 0deg 228deg,rgba(90,222,255,.2) 248deg,#f4fdff 268deg,#54dcff 286deg,transparent 318deg 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  pointer-events:none;opacity:.5;animation:rjpButtonRing 3.4s linear infinite;
+}
+.nav div.on::after,.nav div[role="button"]:hover::after,.nav div[role="button"]:focus-visible::after,.cat-card:hover::after,.cat-card:focus-visible::after{opacity:1}
+.page-head,.field,.search,.prov-search,.lc-card,.market-info,.promo .pc{backdrop-filter:blur(12px)}
+.page-body{color:#eaf7fb}
+.field .err,.status.err{color:#ff9da8!important}
+.submit,.btn-row button,.chat-input button,.lc-go,#btnRtp{min-height:40px}
+.btn-row .s{min-height:38px}
+@media(prefers-reduced-motion:reduce){.nav div[role="button"]::after,.cat-card[role="button"]::after{animation:none!important}}
